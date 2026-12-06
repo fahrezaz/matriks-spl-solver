@@ -1,5 +1,6 @@
-import { solveSPL } from "src/solver.js";
+import { solveSPL } from "../src/solver.js";
 
+// Mengambil elemen HTML
 const rows = document.getElementById("rows");
 const cols = document.getElementById("cols");
 const matrixContainer = document.getElementById("matrix-container");
@@ -13,15 +14,32 @@ const stepsContainer = document.getElementById("steps-container");
 const verificationContainer = document.getElementById("verification-container");
 
 // Membuat input matriks
+
 export function createMatrix() {
 	const n = Number(rows.value);
 	const m = Number(cols.value);
 
+	if (
+		!Number.isInteger(n) ||
+		!Number.isInteger(m) ||
+		n < 1 ||
+		n > 10 ||
+		m < 1 ||
+		m > 10
+	) {
+		errorMessage.textContent =
+			"Jumlah persamaan dan variabel harus antara 1 sampai 10.";
+
+		matrixContainer.innerHTML = "";
+		return;
+	}
+
+	errorMessage.textContent = "";
 	matrixContainer.innerHTML = "";
 
 	const grid = document.createElement("div");
 	grid.className = "matrix-grid";
-	grid.style.gridTemplateColumns = `repeat(${m + 1}, auto)`;
+	grid.style.gridTemplateColumns = `repeat(${m + 1}, 75px)`;
 
 	for (let i = 0; i < n; i++) {
 		for (let j = 0; j <= m; j++) {
@@ -45,7 +63,7 @@ export function createMatrix() {
 	matrixContainer.appendChild(grid);
 }
 
-// Mengambil nilai matriks
+// Mengambil nilai input matriks
 function getMatrix() {
 	const n = Number(rows.value);
 	const m = Number(cols.value);
@@ -75,16 +93,22 @@ function getMatrix() {
 	return { A, b };
 }
 
-// Membuat tampilan matriks hasil
+// Membuat tabel matriks augmented
 function displayMatrix(matrix) {
 	const table = document.createElement("table");
 
 	matrix.forEach((row) => {
 		const tr = document.createElement("tr");
 
-		row.forEach((value) => {
+		row.forEach((value, index) => {
 			const td = document.createElement("td");
+
 			td.textContent = value;
+
+			if (index === row.length - 1) {
+				td.style.borderLeft = "2px solid #3157D5";
+			}
+
 			tr.appendChild(td);
 		});
 
@@ -94,7 +118,7 @@ function displayMatrix(matrix) {
 	return table;
 }
 
-// Menampilkan hasil solver
+// Menampilkan hasil penyelesaian
 function displayResult(result) {
 	solutionStatus.textContent = result.pesan;
 
@@ -102,20 +126,36 @@ function displayResult(result) {
 	stepsContainer.innerHTML = "";
 	verificationContainer.innerHTML = "";
 
-	result.solusi.forEach((item) => {
-		const div = document.createElement("div");
+	// Status solusi
+	const statusLabel = document.createElement("p");
 
-		div.className = "solution-item";
-		div.textContent = `${item.variabel} = ${item.teks}`;
+	const statusText = {
+		tunggal: "Solusi Tunggal",
+		banyak: "Banyak Solusi",
+		tidak_ada: "Tidak Ada Solusi",
+	};
 
-		solutionValues.appendChild(div);
-	});
+	statusLabel.textContent = statusText[result.jenis] || "Hasil Penyelesaian";
 
+	statusLabel.className = `status-${result.jenis}`;
+
+	solutionStatus.prepend(statusLabel);
+
+	// Nilai variabel
 	if (result.jenis === "tidak_ada") {
-		solutionValues.textContent = "Tidak terdapat solusi.";
+		solutionValues.textContent = "Sistem tidak memiliki solusi.";
+	} else {
+		result.solusi.forEach((item) => {
+			const div = document.createElement("div");
+
+			div.className = "solution-item";
+			div.textContent = `${item.variabel} = ${item.teks}`;
+
+			solutionValues.appendChild(div);
+		});
 	}
 
-	// Menampilkan langkah Gauss-Jordan
+	// Langkah penyelesaian
 	result.langkah.forEach((step, index) => {
 		const div = document.createElement("div");
 		div.className = "step-item";
@@ -135,26 +175,29 @@ function displayResult(result) {
 		stepsContainer.appendChild(div);
 	});
 
-	// Menampilkan verifikasi
+	// Verifikasi hasil
 	if (result.verifikasi.length === 0) {
 		verificationContainer.textContent =
-			"Sistem tidak memiliki solusi untuk diverifikasi.";
+			"Tidak ada solusi yang dapat diverifikasi.";
 	} else {
 		result.verifikasi.forEach((item) => {
-			const p = document.createElement("p");
+			const div = document.createElement("div");
+			div.className = "verification-item";
 
-			p.textContent = `Persamaan ${item.persamaan}: ${
-				item.lolos ? "✓ Lolos" : "✗ Tidak lolos"
+			const icon = item.lolos ? "✓" : "✗";
+
+			div.textContent = `${icon} Persamaan ${item.persamaan}: ${
+				item.lolos ? "Lolos verifikasi" : "Tidak lolos"
 			}`;
 
-			verificationContainer.appendChild(p);
+			verificationContainer.appendChild(div);
 		});
 	}
 
 	resultSection.classList.remove("hidden");
 }
 
-// Menjalankan perhitungan
+// Menjalankan solver
 export function calculateSPL() {
 	try {
 		errorMessage.textContent = "";
@@ -167,13 +210,15 @@ export function calculateSPL() {
 
 		resultSection.scrollIntoView({
 			behavior: "smooth",
+			block: "start",
 		});
 	} catch (error) {
 		errorMessage.textContent = error.message;
+		resultSection.classList.add("hidden");
 	}
 }
 
-// Reset tampilan
+// Reset input dan hasil
 export function resetSolver() {
 	createMatrix();
 
