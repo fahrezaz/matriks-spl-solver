@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPL Solver - Matriks</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon">M</span>
+            <span>SPL<span class="logo-blue">Solver</span></span>
+        </a>
+
+        <nav>
+            <a href="#home" class="active">Beranda</a>
+            <a href="#solver">Solver</a>
+            <a href="#about">Tentang</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <span class="eyebrow">LINEAR ALGEBRA TOOL</span>
+            <h1>Selesaikan Sistem Persamaan Linear dengan Mudah.</h1>
+            <p>
+                Hitung dan pahami penyelesaian SPL menggunakan
+                metode eliminasi Gauss-Jordan secara otomatis.
+            </p>
+            <a href="#solver" class="btn-primary">
+                Mulai Menghitung →
+            </a>
+        </section>
+
+        <section class="solver-section" id="solver">
+            <div class="section-heading">
+                <span class="eyebrow">MATRIX CALCULATOR</span>
+                <h2>SPL Solver</h2>
+                <p>Masukkan nilai koefisien dan konstanta persamaan.</p>
+            </div>
+
+            <div class="solver-card">
+
+                <div class="card-header">
+                    <div>
+                        <h3>Input Matriks</h3>
+                        <p>Atur ukuran matriks terlebih dahulu.</p>
+                    </div>
+                    <span class="method-badge">Gauss-Jordan</span>
+                </div>
+
+                <div class="dimension-control">
+                    <div class="dimension-group">
+                        <label for="rows">Jumlah Persamaan</label>
+                        <select id="rows">
+                            <option value="2">2 Baris</option>
+                            <option value="3" selected>3 Baris</option>
+                        </select>
+                    </div>
+
+                    <div class="dimension-group">
+                        <label for="cols">Jumlah Variabel</label>
+                        <select id="cols">
+                            <option value="2">2 Variabel</option>
+                            <option value="3" selected>3 Variabel</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="matrix-wrapper">
+                    <div id="matrix-container"></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-outline" id="reset-btn">
+                        Reset
+                    </button>
+                    <button class="btn-primary" id="solve-btn">
+                        Hitung Solusi →
+                    </button>
+                </div>
+
+                <div id="error-message" class="error-message"></div>
+
+            </div>
+
+            <section id="result-section" class="result-section hidden">
+                <div class="section-heading">
+                    <span class="eyebrow">CALCULATION RESULT</span>
+                    <h2>Hasil Penyelesaian</h2>
+                </div>
+
+                <div class="result-card">
+                    <h3>Status Solusi</h3>
+                    <div id="solution-status"></div>
+                    <div id="solution-values"></div>
+                </div>
+
+                <div class="result-card">
+                    <h3>Langkah Penyelesaian</h3>
+                    <div id="steps-container"></div>
+                </div>
+
+                <div class="result-card">
+                    <h3>Verifikasi Hasil</h3>
+                    <div id="verification-container"></div>
+                </div>
+            </section>
+
+        </section>
+
+        <section class="about-section" id="about">
+            <span class="eyebrow">ABOUT THE TOOL</span>
+            <h2>Tentang SPL Solver</h2>
+            <p>
+                SPL Solver merupakan aplikasi untuk membantu
+                menyelesaikan Sistem Persamaan Linear dengan
+                metode eliminasi Gauss-Jordan.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 SPL Solver. Made for learning mathematics.</p>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
