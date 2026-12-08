@@ -31,9 +31,10 @@
                 Hitung dan pahami penyelesaian SPL menggunakan
                 metode eliminasi Gauss-Jordan secara otomatis.
             </p>
-            <a href="#solver" class="btn-primary">
-                Mulai Menghitung →
-            </a>
+            <div class="hero-actions">
+                <a href="#solver" class="btn-primary">Mulai Menghitung →</a>
+                <button type="button" class="btn-outline" id="btn-panduan">Cara Memakai</button>
+            </div>
         </section>
 
         <section class="solver-section" id="solver">
@@ -58,7 +59,7 @@
                         <label for="rows">Jumlah Persamaan</label>
                         <input type="number" id="rows" min="1" max="10" value="3">
                     </div>
-                
+
                     <div class="dimension-group">
                         <label for="cols">Jumlah Variabel</label>
                         <input type="number" id="cols" min="1" max="10" value="3">
@@ -112,8 +113,10 @@
             <span class="eyebrow">ABOUT THE TOOL</span>
             <h2>Tentang SPL Solver</h2>
             <p>
-                SPL Solver adalah aplikasi berbasis web yang dirancang untuk membantu pengguna dalam menyelesaikan Sistem Persamaan Linear (SPL) menggunakan metode eliminasi Gauss-Jordan.
-                Dengan antarmuka yang sederhana dan intuitif, pengguna dapat dengan mudah memasukkan koefisien dan konstanta persamaan, serta mendapatkan solusi beserta langkah-langkah penyelesaiannya secara otomatis.
+                SPL Solver adalah aplikasi berbasis web yang dirancang untuk membantu pengguna dalam menyelesaikan
+                Sistem Persamaan Linear (SPL) menggunakan metode eliminasi Gauss-Jordan.
+                Dengan antarmuka yang sederhana dan intuitif, pengguna dapat dengan mudah memasukkan koefisien dan
+                konstanta persamaan, serta mendapatkan solusi beserta langkah-langkah penyelesaiannya secara otomatis.
             </p>
         </section>
     </main>
@@ -122,7 +125,82 @@
         <p>© 2026 SPL Solver. Made with ❤️ Firda Citra & Fahreza Zulfaqi.</p>
     </footer>
 
+    <dialog id="dlg-panduan" class="panduan" aria-labelledby="judul-panduan">
+        <div class="panduan-isi">
+            <div class="panduan-kepala">
+                <div>
+                    <span class="eyebrow">PANDUAN</span>
+                    <h2 id="judul-panduan">Cara Memakai SPL Solver</h2>
+                </div>
+                <button type="button" class="panduan-x" id="tutup-panduan" aria-label="Tutup panduan">✕</button>
+            </div>
+
+            <ol class="panduan-langkah">
+                <li><span class="no">1</span>
+                    <div><strong>Atur ukuran matriks.</strong> Isi <em>Jumlah Persamaan</em> dan <em>Jumlah
+                            Variabel</em>. Kotak isian menyesuaikan otomatis.</div>
+                </li>
+                <li><span class="no">2</span>
+                    <div><strong>Isi angkanya.</strong> Satu baris adalah satu persamaan. Kolom berurutan adalah
+                        koefisien x, y, z, dan kolom terakhir (bergaris ungu) adalah konstanta di ruas kanan.</div>
+                </li>
+                <li><span class="no">3</span>
+                    <div><strong>Tekan "Hitung Solusi".</strong> Gunakan "Reset" untuk mengosongkan semuanya.</div>
+                </li>
+                <li><span class="no">4</span>
+                    <div><strong>Baca hasilnya.</strong> Halaman menampilkan jenis solusi, nilai variabel, langkah
+                        eliminasi, dan verifikasi.</div>
+                </li>
+            </ol>
+
+            <h3>Contoh pengisian</h3>
+            <p>Soal: <code>2x + y = 1</code> dan <code>x − 3y = 2</code></p>
+            <table class="panduan-contoh">
+                <tr>
+                    <th>x</th>
+                    <th>y</th>
+                    <th>konstanta</th>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>1</td>
+                    <td>1</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>-3</td>
+                    <td>2</td>
+                </tr>
+            </table>
+
+            <h3>Aturan pengisian</h3>
+            <ul>
+                <li>Tanda minus diketik di dalam angka, misalnya <code>-3</code>.</li>
+                <li>Koefisien yang tidak tertulis di soal berarti <code>1</code> (<code>x</code> berarti 1x).</li>
+                <li>Variabel yang tidak ada diisi <code>0</code>. Kotak kosong juga dibaca 0.</li>
+                <li>Pecahan dan desimal boleh: <code>1/2</code>, <code>-3/4</code>, <code>0,5</code>.</li>
+            </ul>
+
+            <h3>Membaca hasil</h3>
+            <ul>
+                <li><strong>Solusi tunggal:</strong> tiap variabel punya satu nilai pasti.</li>
+                <li><strong>Banyak solusi:</strong> hasil memakai parameter, misalnya <code>x = 2 − t</code>,
+                    <code>y = t</code>.
+                </li>
+                <li><strong>Tidak ada solusi:</strong> persamaan saling bertentangan.</li>
+                <li><strong>Verifikasi:</strong> solusi dimasukkan kembali ke persamaan asli untuk memastikan hasilnya
+                    benar.</li>
+            </ul>
+
+            <div class="panduan-aksi">
+                <button type="button" class="btn-primary" id="mulai-panduan">Mengerti, mulai →</button>
+            </div>
+        </div>
+    </dialog>
+
     <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/panduan.js"></script>
 </body>
 
 </html>

@@ -517,3 +517,159 @@ footer {
         font-size: 12px;
     }
 }
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-actions .btn-primary,
+.hero-actions .btn-outline {
+    display: inline-flex;
+    align-items: center;
+}
+
+dialog.panduan {
+    margin: auto;
+    padding: 0;
+    width: min(640px, 92vw);
+    max-height: 86vh;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 20px 60px rgba(53, 33, 95, .25);
+}
+
+dialog.panduan::backdrop {
+    background: rgba(53, 33, 95, .55);
+    backdrop-filter: blur(2px);
+}
+
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+.panduan-isi {
+    padding: 26px 28px;
+    max-height: 86vh;
+    overflow-y: auto;
+}
+
+.panduan-kepala {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.panduan-kepala h2 {
+    font-size: 22px;
+    margin-top: 6px;
+}
+
+.panduan-x {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: white;
+    color: var(--muted);
+    font-size: 14px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.panduan-x:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.panduan-langkah {
+    list-style: none;
+    display: grid;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.panduan-langkah li {
+    display: flex;
+    gap: 14px;
+}
+
+.panduan-langkah .no {
+    flex: 0 0 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.panduan h3 {
+    font-size: 15px;
+    margin: 22px 0 8px;
+}
+
+.panduan p,
+.panduan li {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.panduan ul {
+    padding-left: 20px;
+    display: grid;
+    gap: 6px;
+}
+
+.panduan code {
+    background: #F0EAFE;
+    color: var(--primary-dark);
+    padding: 1px 6px;
+    border-radius: 5px;
+}
+
+.panduan-contoh {
+    border-collapse: collapse;
+    margin: 10px 0;
+}
+
+.panduan-contoh th,
+.panduan-contoh td {
+    border: 1px solid var(--border);
+    padding: 7px 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.panduan-contoh th {
+    background: #F7F4FF;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.panduan-contoh th:last-child,
+.panduan-contoh td:last-child {
+    border-left: 2px solid var(--primary);
+}
+
+.panduan-aksi {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+@media (max-width: 480px) {
+    .panduan-isi {
+        padding: 20px 16px;
+    }
+}
